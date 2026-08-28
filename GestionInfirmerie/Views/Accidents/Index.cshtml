@@ -1,0 +1,99 @@
+@model IEnumerable<GestionInfirmerie.Models.Accident>
+
+@{
+    ViewData["Title"] = "Liste des Accidents";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-exclamation-triangle-fill text-danger"></i> Liste des Accidents</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Déclarer un accident
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-shield-check display-1 text-success"></i>
+                    <h4 class="mt-3 text-muted">Aucun accident enregistré</h4>
+                    <p class="text-muted">Bonne nouvelle ! Aucun accident n'a encore été signalé.</p>
+                    <a asp-action="Create" class="btn btn-primary mt-2">
+                        <i class="bi bi-plus-circle"></i> Déclarer un accident
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.DateAccident)</th>
+                                <th>@Html.DisplayNameFor(model => model.LieuAccident)</th>
+                                <th>@Html.DisplayNameFor(model => model.DescriptionAccident)</th>
+                                <th>@Html.DisplayNameFor(model => model.Gravite)</th>
+                                <th>@Html.DisplayNameFor(model => model.PartieCorpsAffectee)</th>
+                                <th>@Html.DisplayNameFor(model => model.ArretTravail)</th>
+                                <th>@Html.DisplayNameFor(model => model.NombreJoursArret)</th>
+                                <th>Employé</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.DateAccident)</td>
+                                    <td>@item.LieuAccident</td>
+                                    <td>@item.DescriptionAccident</td>
+                                    <td>
+                                        @{
+                                            string badgeGravite = item.Gravite switch
+                                            {
+                                                GestionInfirmerie.Models.GraviteAccident.Legere => "bg-success",
+                                                GestionInfirmerie.Models.GraviteAccident.Moderee => "bg-warning text-dark",
+                                                GestionInfirmerie.Models.GraviteAccident.Grave => "bg-danger",
+                                                GestionInfirmerie.Models.GraviteAccident.Mortelle => "bg-dark",
+                                                _ => "bg-secondary"
+                                            };
+                                        }
+                                        <span class="badge @badgeGravite">@item.Gravite</span>
+                                    </td>
+                                    <td>@item.PartieCorpsAffectee</td>
+                                    <td>
+                                        @if (item.ArretTravail)
+                                        {
+                                            <span class="badge bg-danger">Oui</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Non</span>
+                                        }
+                                    </td>
+                                    <td>@item.NombreJoursArret</td>
+                                    <td>@item.Employe?.Nom @item.Employe?.Prenom</td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">
+                                                <i class="bi bi-pencil-square"></i> Modifier
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                                <i class="bi bi-eye"></i> Détails
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i> Supprimer
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

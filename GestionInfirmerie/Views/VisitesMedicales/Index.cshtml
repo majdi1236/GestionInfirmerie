@@ -1,0 +1,81 @@
+@model IEnumerable<GestionInfirmerie.Models.VisiteMedicale>
+@using GestionInfirmerie.Models
+
+@{
+    ViewData["Title"] = "Liste des Visites Médicales";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-heart-pulse-fill text-info"></i> Liste des Visites Médicales</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Ajouter une visite
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-heart-pulse display-1 text-muted"></i>
+                    <h4 class="mt-3 text-muted">Aucune visite médicale enregistrée</h4>
+                    <p class="text-muted">Aucune visite médicale n'a encore été planifiée ou effectuée.</p>
+                    <a asp-action="Create" class="btn btn-primary mt-2">
+                        <i class="bi bi-plus-circle"></i> Ajouter une visite médicale
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.DateVisite)</th>
+                                <th>@Html.DisplayNameFor(model => model.TypeVisite)</th>
+                                <th>@Html.DisplayNameFor(model => model.MedecinTraitant)</th>
+                                <th>@Html.DisplayNameFor(model => model.Aptitude)</th>
+                                <th>@Html.DisplayNameFor(model => model.ProchaineVisite)</th>
+                                <th>Employé</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                string badgeClass = "bg-secondary";
+                                if (item.Aptitude == AptitudeTravail.Apte) { badgeClass = "bg-success"; }
+                                else if (item.Aptitude == AptitudeTravail.ApteAvecReserves) { badgeClass = "bg-warning text-dark"; }
+                                else if (item.Aptitude == AptitudeTravail.InapteTemporaire) { badgeClass = "bg-danger"; }
+                                else if (item.Aptitude == AptitudeTravail.InapteDefinitif) { badgeClass = "bg-dark"; }
+
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.DateVisite)</td>
+                                    <td><span class="badge bg-info text-dark">@item.TypeVisite</span></td>
+                                    <td>@item.MedecinTraitant</td>
+                                    <td><span class="badge @badgeClass">@item.Aptitude</span></td>
+                                    <td>@(item.ProchaineVisite.HasValue ? item.ProchaineVisite.Value.ToString("dd/MM/yyyy") : "-")</td>
+                                    <td>@item.Employe?.Nom @item.Employe?.Prenom</td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">
+                                                <i class="bi bi-pencil-square"></i> Modifier
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                                <i class="bi bi-eye"></i> Détails
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i> Supprimer
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

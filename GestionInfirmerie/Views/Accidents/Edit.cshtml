@@ -1,0 +1,79 @@
+@model GestionInfirmerie.Models.Accident
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Accident</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="DateAccident" class="control-label"></label>
+                <input asp-for="DateAccident" class="form-control" />
+                <span asp-validation-for="DateAccident" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LieuAccident" class="control-label"></label>
+                <input asp-for="LieuAccident" class="form-control" />
+                <span asp-validation-for="LieuAccident" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DescriptionAccident" class="control-label"></label>
+                <input asp-for="DescriptionAccident" class="form-control" />
+                <span asp-validation-for="DescriptionAccident" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Gravite" class="control-label"></label>
+                <input asp-for="Gravite" class="form-control" />
+                <span asp-validation-for="Gravite" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PartieCorpsAffectee" class="control-label"></label>
+                <input asp-for="PartieCorpsAffectee" class="form-control" />
+                <span asp-validation-for="PartieCorpsAffectee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ArretTravail" class="control-label"></label>
+                <input asp-for="ArretTravail" class="form-check-input" />
+                <span asp-validation-for="ArretTravail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NombreJoursArret" class="control-label"></label>
+                <input asp-for="NombreJoursArret" class="form-control" />
+                <span asp-validation-for="NombreJoursArret" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MesuresPrises" class="control-label"></label>
+                <input asp-for="MesuresPrises" class="form-control" />
+                <span asp-validation-for="MesuresPrises" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmployeId" class="control-label"></label>
+                <input asp-for="EmployeId" class="form-control" />
+                <span asp-validation-for="EmployeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Employe" class="control-label"></label>
+                <input asp-for="Employe" class="form-control" />
+                <span asp-validation-for="Employe" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

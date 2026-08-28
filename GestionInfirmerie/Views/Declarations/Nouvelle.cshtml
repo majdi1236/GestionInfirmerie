@@ -1,0 +1,207 @@
+﻿@model GestionInfirmerie.ViewModels.NouvelleDeclarationViewModel
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="bi bi-file-earmark-plus"></i> Nouvelle Déclaration</h4>
+        </div>
+        <div class="card-body">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <form asp-action="Nouvelle" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <!-- Choix du type -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Type de déclaration</label>
+                    <div class="d-flex gap-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Type" id="typeAccident" value="Accident" onclick="afficherSection('accident')" required>
+                            <label class="form-check-label" for="typeAccident">
+                                <i class="bi bi-exclamation-triangle-fill text-danger"></i> Accident
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Type" id="typeIncident" value="Incident" onclick="afficherSection('incident')">
+                            <label class="form-check-label" for="typeIncident">
+                                <i class="bi bi-exclamation-circle-fill text-warning"></i> Incident
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Type" id="typeVisite" value="VisiteMedicale" onclick="afficherSection('visite')">
+                            <label class="form-check-label" for="typeVisite">
+                                <i class="bi bi-heart-pulse-fill text-info"></i> Visite Médicale
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employé et Date (communs à tous) -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Employé</label>
+                        <select asp-for="EmployeId" class="form-select">
+                            <option value="">-- Sélectionner un employé --</option>
+                            @foreach (var emp in Model.ListeEmployes!)
+                            {
+                                <option value="@emp.Id">@emp.Nom @emp.Prenom (@emp.Matricule)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Date" class="form-label"></label>
+                        <input asp-for="Date" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- SECTION ACCIDENT -->
+                <div id="section-accident" class="section-declaration border rounded p-3 mb-3" style="display:none; background-color:#fff5f5;">
+                    <h5 class="text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Détails de l'accident</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Lieu</label>
+                            <input asp-for="Lieu" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Gravité</label>
+                            <select asp-for="Gravite" class="form-select" asp-items="Html.GetEnumSelectList<GestionInfirmerie.Models.GraviteAccident>()">
+                                <option value="">-- Choisir --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Partie du corps affectée</label>
+                            <input asp-for="PartieCorpsAffectee" class="form-control" />
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <label class="form-label">Arrêt de travail ?</label>
+                            <select asp-for="ArretTravail" class="form-select">
+                                <option value="false">Non</option>
+                                <option value="true">Oui</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <label class="form-label">Nombre de jours</label>
+                            <input asp-for="NombreJoursArret" type="number" class="form-control" />
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label">Mesures prises</label>
+                            <textarea asp-for="MesuresPrises" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION INCIDENT -->
+                <div id="section-incident" class="section-declaration border rounded p-3 mb-3" style="display:none; background-color:#fffbf0;">
+                    <h5 class="text-warning"><i class="bi bi-exclamation-circle-fill"></i> Détails de l'incident</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Lieu</label>
+                            <input asp-for="Lieu" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Type</label>
+                            <select asp-for="TypeIncident" class="form-select" asp-items="Html.GetEnumSelectList<GestionInfirmerie.Models.TypeIncident>()">
+                                <option value="">-- Choisir --</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label">Action corrective</label>
+                            <textarea asp-for="ActionCorrective" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Résolu ?</label>
+                            <select asp-for="Resolu" class="form-select">
+                                <option value="false">Non</option>
+                                <option value="true">Oui</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION VISITE MEDICALE -->
+                <div id="section-visite" class="section-declaration border rounded p-3 mb-3" style="display:none; background-color:#f0f9ff;">
+                    <h5 class="text-info"><i class="bi bi-heart-pulse-fill"></i> Détails de la visite médicale</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Type de visite</label>
+                            <select asp-for="TypeVisite" class="form-select" asp-items="Html.GetEnumSelectList<GestionInfirmerie.Models.TypeVisite>()">
+                                <option value="">-- Choisir --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Médecin traitant</label>
+                            <input asp-for="MedecinTraitant" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Aptitude</label>
+                            <select asp-for="Aptitude" class="form-select" asp-items="Html.GetEnumSelectList<GestionInfirmerie.Models.AptitudeTravail>()">
+                                <option value="">-- Choisir --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Prochaine visite</label>
+                            <input asp-for="ProchaineVisite" type="date" class="form-control" />
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label">Observations</label>
+                            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label">Traitement prescrit</label>
+                            <textarea asp-for="TraitementPrescrit" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boutons -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Enregistrer
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<script>
+    function afficherSection(type) {
+        document.querySelectorAll('.section-declaration').forEach(el => el.style.display = 'none');
+        document.getElementById('section-' + type).style.display = 'block';
+    }
+
+    // Pré-sélection automatique du type via l'URL (ex: ?type=Accident)
+    document.addEventListener('DOMContentLoaded', function () {
+        const params = new URLSearchParams(window.location.search);
+        const typeParam = params.get('type');
+
+        if (typeParam === 'Accident') {
+            document.getElementById('typeAccident').checked = true;
+            afficherSection('accident');
+        } else if (typeParam === 'Incident') {
+            document.getElementById('typeIncident').checked = true;
+            afficherSection('incident');
+        } else if (typeParam === 'VisiteMedicale') {
+            document.getElementById('typeVisite').checked = true;
+            afficherSection('visite');
+        }
+    });
+</script>

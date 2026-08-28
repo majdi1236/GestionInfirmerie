@@ -1,0 +1,54 @@
+@model GestionInfirmerie.Models.Employe
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Employé</h4>
+    <hr />
+    <div class="card shadow-sm mt-3" style="max-width: 500px;">
+        <div class="card-body">
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Nom</div>
+                <div>@Html.DisplayFor(model => model.Nom)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Prénom</div>
+                <div>@Html.DisplayFor(model => model.Prenom)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Matricule</div>
+                <div>@Html.DisplayFor(model => model.Matricule)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Département</div>
+                <div>@Html.DisplayFor(model => model.Departement)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Poste</div>
+                <div>@Html.DisplayFor(model => model.Poste)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Téléphone</div>
+                <div>@Html.DisplayFor(model => model.Telephone)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Email</div>
+                <div>@Html.DisplayFor(model => model.Email)</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold text-muted">Date d'embauche</div>
+                <div>@Html.DisplayFor(model => model.DateEmbauche)</div>
+            </div>
+        </div>
+    </div>
+    <br />
+<input type="submit" value="Enregistrer" class="btn btn-primary" />
+            </div>
+        
+        <div class="mt-2">
+            <a asp-action="Index">Retourner à la liste</a>
+        </div>
