@@ -64,9 +64,6 @@ Application web de gestion de l'infirmerie en entreprise, permettant le suivi de
 
 *(Modifiables dans `Data/SeedData.cs`)*
 
-## 📸 Aperçu
-
-*(Tu peux ajouter des captures d'écran ici plus tard)*
 
 ## 👤 Auteur
 
